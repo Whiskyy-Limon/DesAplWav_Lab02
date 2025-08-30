@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <title>Estudiantes</title>
+    <style>
+      .top { font-weight: bold; }
+      table { border-collapse: collapse; }
+      td, th { border: 1px solid #ccc; padding: 4px 8px; }
+    </style>
+  </head>
+  <body>
+    <h1>Listado de estudiantes</h1>
+
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Nombre</th>
+          <th>Nota</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{#each students}}
+          {{#isTop grade}}
+            <tr class="top">
+              <td>{{@index}}</td>
+              <td>{{name}}</td>
+              <td>{{grade}}</td>
+            </tr>
+          {{else}}
+            <tr>
+              <td>{{@index}}</td>
+              <td>{{name}}</td>
+              <td>{{grade}}</td>
+            </tr>
+          {{/isTop}}
+        {{/each}}
+      </tbody>
+    </table>
+
+    <a href="/">Volver</a>
+  </body>
+</html>
